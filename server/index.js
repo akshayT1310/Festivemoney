@@ -13,22 +13,21 @@ const app = express();
 
 app.disable("x-powered-by");
 
-// Production mein reverse proxy ke peeche hone par hi
-// apne hosting setup ke according trust proxy configure karein.
-
+// Vercel production URL + local development URL
 const allowedOrigins = (process.env.CLIENT_URL || "")
   .split(",")
-  .map(origin => origin.trim())
+  .map(origin => origin.trim().replace(/\/$/, ""))
   .filter(Boolean);
 
 app.use(helmet());
 
 app.use(cors({
   origin(origin, callback) {
-    // Non-browser clients such as server-to-server requests
     if (!origin) return callback(null, true);
 
-    if (allowedOrigins.includes(origin)) {
+    const normalizedOrigin = origin.replace(/\/$/, "");
+
+    if (allowedOrigins.includes(normalizedOrigin)) {
       return callback(null, true);
     }
 
@@ -46,49 +45,38 @@ app.use(express.urlencoded({
   limit: "100kb"
 }));
 
-// General API rate limit
+// Rate limits
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 100,
   standardHeaders: "draft-8",
-  legacyHeaders: false,
-  message: {
-    success: false,
-    error: "Too many requests. Please try again later."
-  }
+  legacyHeaders: false
 });
 
-// Strict login rate limit
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
   standardHeaders: "draft-8",
-  legacyHeaders: false,
-  message: {
-    success: false,
-    error: "Too many login attempts. Please try again later."
-  }
+  legacyHeaders: false
 });
 
-// Lead submission rate limit
 const leadLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,
   standardHeaders: "draft-8",
-  legacyHeaders: false,
-  message: {
-    success: false,
-    error: "Too many submissions. Please try again later."
-  }
+  legacyHeaders: false
 });
 
+// Health check
 app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: "FestiveMoney API is running"
+    message: "FestiveMoney API is running",
+    status: "healthy"
   });
 });
 
+// API routes
 app.use("/api", apiLimiter);
 app.use("/api/admin/login", loginLimiter);
 app.use("/api/leads", leadLimiter);
@@ -112,8 +100,14 @@ app.use((err, req, res, next) => {
   });
 });
 
-const PORT = process.env.PORT || 5000;
+// Local development server
+// Vercel handles deployment through its Express integration.
+if (process.env.NODE_ENV !== "production" || !process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`FestiveMoney server running on port ${PORT}`);
-});
+  app.listen(PORT, () => {
+    console.log(`FestiveMoney server running on port ${PORT}`);
+  });
+}
+
+export default app;
