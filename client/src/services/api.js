@@ -1,0 +1,2 @@
+export async function submitLead(p){const r=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Submission failed");return d}
+export async function adminFetch(p,t){const r=await fetch(p,{headers:{Authorization:`Bearer ${t}`}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Request failed");return d}
