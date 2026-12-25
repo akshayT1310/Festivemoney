@@ -1,6 +1,7 @@
 
 import express from "express";
 import jwt from "jsonwebtoken";
+import { rateLimit } from "express-rate-limit";
 
 import {
   createLead,
@@ -8,10 +9,29 @@ import {
   stats
 } from "../controllers/leadController.js";
 
+import {
+  createContactInquiry,
+  listContactInquiries,
+  updateContactInquiryStatus
+} from "../controllers/contactInquiryController.js";
+
 import { requireAdmin } from "../middleware/auth.js";
 
 const router = express.Router();
 
+// Contact form submission rate limit
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many inquiries. Please try again later."
+  }
+});
+
+// Health check
 router.get("/health", (req, res) => {
   res.json({
     success: true,
@@ -20,6 +40,7 @@ router.get("/health", (req, res) => {
   });
 });
 
+// Admin login
 router.post("/admin/login", (req, res) => {
   try {
     const { email, password } = req.body || {};
@@ -48,15 +69,41 @@ router.post("/admin/login", (req, res) => {
       { expiresIn: "12h" }
     );
 
-    return res.json({ success: true, token });
+    return res.json({
+      success: true,
+      token
+    });
   } catch (error) {
-    console.error(error);
-    return res.status(500).json({ error: "Login failed" });
+    console.error("Admin login error:", error.message);
+
+    return res.status(500).json({
+      error: "Login failed"
+    });
   }
 });
 
+// Existing Leads APIs - unchanged
 router.post("/leads", createLead);
 router.get("/admin/leads", requireAdmin, listLeads);
 router.get("/admin/stats", requireAdmin, stats);
+
+// Contact Inquiry APIs
+router.post(
+  "/contact-inquiries",
+  contactLimiter,
+  createContactInquiry
+);
+
+router.get(
+  "/admin/contact-inquiries",
+  requireAdmin,
+  listContactInquiries
+);
+
+router.patch(
+  "/admin/contact-inquiries/:id/status",
+  requireAdmin,
+  updateContactInquiryStatus
+);
 
 export default router;

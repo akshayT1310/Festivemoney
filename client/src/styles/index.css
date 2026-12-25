@@ -126,3 +126,79 @@ nav.open{display:flex}.burger{display:block}.nav-cta{display:none}.hero-img img{
 .field textarea{padding:14px 16px}.step-desc{color:var(--text);font-size:13.5px;margin:-8px 0 18px}
 .choice-grid.years{grid-template-columns:repeat(4,1fr);margin-bottom:10px}.choice-grid.years button{min-height:46px}
 @media(max-width:560px){.choice-grid.years{grid-template-columns:repeat(3,1fr)}}
+
+
+.legal {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.legal h1 {
+  font-size: clamp(34px, 5vw, 48px);
+  line-height: 1.15;
+  margin: 14px 0 18px;
+  color: #10213f;
+  font-weight: 800;
+}
+
+.legal > p {
+  color: #536176;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.legal .legal-updated {
+  font-size: 13px;
+  font-weight: 700;
+  color: #8a641e;
+  margin: 18px 0 32px;
+}
+
+.legal-section {
+  padding: 24px 0;
+  border-top: 1px solid #e8edf2;
+}
+
+.legal-section h2 {
+  color: #10213f;
+  font-size: 21px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.legal-section p,
+.legal-section li {
+  color: #536176;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.legal-section p {
+  margin-bottom: 12px;
+}
+
+.legal-section ul {
+  padding-left: 22px;
+  margin: 12px 0 18px;
+}
+
+.legal-section li {
+  padding-left: 5px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .legal-section {
+    padding: 20px 0;
+  }
+
+  .legal-section h2 {
+    font-size: 18px;
+  }
+
+  .legal-section p,
+  .legal-section li {
+    font-size: 13px;
+  }
+}
+
