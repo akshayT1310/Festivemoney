@@ -29,7 +29,7 @@ export default function Layout() {
     ["/#how", "How It Works"],
     ["/about", "About Us"],
     ["/#faq", "FAQs"],
-    ["/contact", "Contact"]
+    
   ];
 
   // Automatically scroll to the selected homepage section
@@ -137,7 +137,7 @@ export default function Layout() {
 
           <div>
             <h4>Company</h4>
-           
+            <Link to="/about">About Us</Link>
             <Link to="/contact">Contact</Link>
           </div>
 
