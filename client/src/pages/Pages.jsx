@@ -375,7 +375,7 @@ const LEGAL = {
 
       ["14. Changes to These Terms", "We may update these Terms of Service to reflect changes to our website, services, or legal requirements. The latest revision date will appear at the top of this page. Where required by law, additional notice or agreement will be provided."],
 
-      ["15. Applicable Law", "These terms are subject to applicable federal and state laws and mandatory consumer protections. Nothing in these terms is intended to remove rights that cannot legally be waived  FortuneAdsLLC reserves all rights for the promotion of this website."],
+      ["15. Applicable Law", "These terms are subject to applicable federal and state laws and mandatory consumer protections. Nothing in these terms is intended to remove rights that cannot legally be waived. FortuneAdsLLC reserves all rights for the promotion of this website."],
 
       ["16. Contact Us", "For questions about these Terms of Service, contact support@festivemoney.com. Website: https://festivemoney.com."]
     ]
