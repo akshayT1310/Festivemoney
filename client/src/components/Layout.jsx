@@ -137,7 +137,7 @@ export default function Layout() {
 
           <div>
             <h4>Company</h4>
-            <Link to="/about">About Us</Link>
+           
             <Link to="/contact">Contact</Link>
           </div>
 
