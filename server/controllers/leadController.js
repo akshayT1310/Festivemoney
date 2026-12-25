@@ -11,6 +11,15 @@ const CATS = [
   "home-insurance",
 ];
 
+const logSupabaseError = (label, error) => {
+  console.error(label, {
+    message: error?.message,
+    code: error?.code,
+    details: error?.details,
+    hint: error?.hint,
+  });
+};
+
 const shape = (r) => ({
   _id: r.id,
   leadId: r.lead_id,
@@ -37,6 +46,7 @@ export async function createLead(req, res) {
       consent,
     } = req.body || {};
 
+    // Category and answers validation
     if (
       !CATS.includes(category) ||
       !answers ||
@@ -45,10 +55,12 @@ export async function createLead(req, res) {
       !Object.keys(answers).length
     ) {
       return res.status(400).json({
+        success: false,
         error: "Invalid submission",
       });
     }
 
+    // Contact information validation
     if (
       typeof name !== "string" ||
       !name.trim() ||
@@ -60,12 +72,15 @@ export async function createLead(req, res) {
       !/^\d{5}$/.test(zip.trim())
     ) {
       return res.status(400).json({
+        success: false,
         error: "Valid name, email, phone and ZIP required",
       });
     }
 
+    // Consent validation
     if (consent !== true) {
       return res.status(400).json({
+        success: false,
         error: "Consent required",
       });
     }
@@ -95,10 +110,11 @@ export async function createLead(req, res) {
       .single();
 
     if (error) {
-      console.error("Supabase lead insert error:", error);
+      logSupabaseError("SUPABASE INSERT ERROR:", error);
 
       return res.status(500).json({
-        error: "Could not save lead",
+        success: false,
+        error: "Could not save lead. Please try again.",
       });
     }
 
@@ -107,10 +123,12 @@ export async function createLead(req, res) {
       saved: true,
       leadId: data.lead_id,
     });
+
   } catch (error) {
-    console.error("Create lead error:", error);
+    logSupabaseError("CREATE LEAD ERROR:", error);
 
     return res.status(500).json({
+      success: false,
       error: "Could not save. Try again.",
     });
   }
@@ -161,8 +179,10 @@ export async function listLeads(req, res) {
     );
 
     if (error) {
-      console.error("List leads error:", error);
+      logSupabaseError("SUPABASE LIST LEADS ERROR:", error);
+
       return res.status(500).json({
+        success: false,
         error: "Could not fetch leads",
       });
     }
@@ -174,10 +194,12 @@ export async function listLeads(req, res) {
       pages: Math.ceil((count || 0) / limit),
       page: currentPage,
     });
+
   } catch (error) {
-    console.error("List leads error:", error);
+    logSupabaseError("LIST LEADS ERROR:", error);
 
     return res.status(500).json({
+      success: false,
       error: "Could not fetch leads",
     });
   }
@@ -194,9 +216,10 @@ export async function stats(req, res) {
       .order("created_at", { ascending: false });
 
     if (error) {
-      console.error("Stats error:", error);
+      logSupabaseError("SUPABASE STATS ERROR:", error);
 
       return res.status(500).json({
+        success: false,
         error: "Could not fetch statistics",
       });
     }
@@ -215,10 +238,12 @@ export async function stats(req, res) {
       ),
       recent: (data || []).slice(0, 5).map(shape),
     });
+
   } catch (error) {
-    console.error("Stats error:", error);
+    logSupabaseError("STATS ERROR:", error);
 
     return res.status(500).json({
+      success: false,
       error: "Could not fetch statistics",
     });
   }
