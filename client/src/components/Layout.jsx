@@ -27,8 +27,9 @@ export default function Layout() {
     ["/", "Home"],
     ["/#categories", "Explore Loans"],
     ["/#how", "How It Works"],
+     ["/#faq", "FAQs"],
     ["/about", "About Us"],
-    ["/#faq", "FAQs"],
+    
     
   ];
 
