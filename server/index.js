@@ -13,7 +13,10 @@ const app = express();
 
 app.disable("x-powered-by");
 
-// Vercel production URL + local development URL
+// Environment
+const isProduction = process.env.NODE_ENV === "production";
+
+// Allowed origins for local development
 const allowedOrigins = (process.env.CLIENT_URL || "")
   .split(",")
   .map(origin => origin.trim().replace(/\/$/, ""))
@@ -21,15 +24,27 @@ const allowedOrigins = (process.env.CLIENT_URL || "")
 
 app.use(helmet());
 
+// CORS configuration
 app.use(cors({
   origin(origin, callback) {
-    if (!origin) return callback(null, true);
+    // Production: frontend and backend use the same Vercel domain.
+    // CORS is not required for same-origin browser requests.
+    if (isProduction) {
+      return callback(null, true);
+    }
+
+    // Allow non-browser requests
+    if (!origin) {
+      return callback(null, true);
+    }
 
     const normalizedOrigin = origin.replace(/\/$/, "");
 
     if (allowedOrigins.includes(normalizedOrigin)) {
       return callback(null, true);
     }
+
+    console.error("Blocked CORS Origin:", normalizedOrigin);
 
     return callback(new Error("Origin not allowed by CORS"));
   },
@@ -38,6 +53,7 @@ app.use(cors({
   credentials: false
 }));
 
+// Request body limits
 app.use(express.json({ limit: "100kb" }));
 
 app.use(express.urlencoded({
@@ -45,26 +61,40 @@ app.use(express.urlencoded({
   limit: "100kb"
 }));
 
-// Rate limits
+// General API rate limit
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 100,
   standardHeaders: "draft-8",
-  legacyHeaders: false
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: "Too many requests. Please try again later."
+  }
 });
 
+// Admin login rate limit
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
   standardHeaders: "draft-8",
-  legacyHeaders: false
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: "Too many login attempts. Please try again later."
+  }
 });
 
+// Lead submission rate limit
 const leadLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,
   standardHeaders: "draft-8",
-  legacyHeaders: false
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: "Too many submissions. Please try again later."
+  }
 });
 
 // Health check
@@ -101,8 +131,8 @@ app.use((err, req, res, next) => {
 });
 
 // Local development server
-// Vercel handles deployment through its Express integration.
-if (process.env.NODE_ENV !== "production" || !process.env.VERCEL) {
+// Vercel handles production deployment.
+if (!process.env.VERCEL) {
   const PORT = process.env.PORT || 5000;
 
   app.listen(PORT, () => {
