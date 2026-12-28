@@ -56,45 +56,61 @@ function setMeta(attribute, key, content) {
   element.setAttribute("content", content);
 }
 
+function setCanonical(url) {
+  let canonical = document.head.querySelector(
+    'link[rel="canonical"]'
+  );
+
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    document.head.appendChild(canonical);
+  }
+
+  canonical.href = url;
+}
+
 function SEO() {
   const location = useLocation();
 
   useEffect(() => {
-    const pathname = location.pathname.replace(/\/+$/, "") || "/";
-    const isAdmin = pathname === "/admin";
-    const isNotFound =
-      pathname !== "/" &&
-      !PAGE_SEO[pathname] &&
-      !pathname.startsWith("/loans/");
+    const pathname =
+      location.pathname.replace(/\/+$/, "") || "/";
 
-    let title = "FestiveMoney | Financial Information";
+    const isAdmin = pathname === "/admin";
+
+    let title = "Page Not Found | FestiveMoney";
     let description =
-      "Explore clear financial information and understand borrowing costs.";
+      "The requested page could not be found on FestiveMoney.";
+
+    let isValidPage = false;
 
     if (PAGE_SEO[pathname]) {
       title = PAGE_SEO[pathname].title;
       description = PAGE_SEO[pathname].description;
+      isValidPage = true;
     }
 
     if (pathname.startsWith("/loans/")) {
       const slug = pathname.split("/")[2];
       const category = bySlug(slug);
 
-      if (category) {
+      if (category && pathname.split("/").length === 3) {
         title = `${category.title} | FestiveMoney`;
 
         description =
           `${category.desc} Understand APR, fees, eligibility and repayment terms before making a decision.`;
-      } else {
-        title = "Page Not Found | FestiveMoney";
+
+        isValidPage = true;
       }
     }
 
-    if (isAdmin || isNotFound) {
-      title = isAdmin
-        ? "Admin Dashboard | FestiveMoney"
-        : "Page Not Found | FestiveMoney";
+    if (isAdmin) {
+      title = "Admin Dashboard | FestiveMoney";
+      description = "FestiveMoney administration dashboard.";
     }
+
+    const shouldIndex = isValidPage && !isAdmin;
 
     const canonicalUrl = `${SITE_URL}${pathname}`;
 
@@ -109,52 +125,29 @@ function SEO() {
     setMeta(
       "name",
       "robots",
-      isAdmin || isNotFound
-        ? "noindex, nofollow"
-        : "index, follow, max-image-preview:large"
+      shouldIndex
+        ? "index, follow, max-image-preview:large"
+        : "noindex, nofollow"
     );
 
-    setMeta(
-      "property",
-      "og:title",
-      title
-    );
+    // Open Graph metadata
+    setMeta("property", "og:type", "website");
+    setMeta("property", "og:site_name", "FestiveMoney");
+    setMeta("property", "og:title", title);
+    setMeta("property", "og:description", description);
+    setMeta("property", "og:url", canonicalUrl);
 
-    setMeta(
-      "property",
-      "og:description",
-      description
-    );
-
-    setMeta(
-      "property",
-      "og:url",
-      canonicalUrl
-    );
-
+    // Twitter metadata
     setMeta(
       "name",
-      "twitter:title",
-      title
+      "twitter:card",
+      "summary_large_image"
     );
 
-    setMeta(
-      "name",
-      "twitter:description",
-      description
-    );
+    setMeta("name", "twitter:title", title);
+    setMeta("name", "twitter:description", description);
 
-    let canonical = document.querySelector(
-      'link[rel="canonical"]'
-    );
-
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-
-    canonical.href = canonicalUrl;
+    setCanonical(canonicalUrl);
 
   }, [location.pathname]);
 
