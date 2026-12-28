@@ -297,31 +297,21 @@ const LEGAL = {
       ["Who We Are", "FestiveMoney is an independent informational and lead-generation platform. We are not a bank, direct lender, insurance company, or financial institution. We do not make lending decisions or issue insurance policies."],
       ["Our Approach", "We encourage visitors to review APR, fees, repayment schedules, coverage details, and provider terms before making financial decisions."],
       ["Our Commitment", "We aim to present information clearly and avoid promises of guaranteed approval, savings, or funding."],
-      ["Contact", "For general inquiries, contact support@festivemoney.com."]
+      ["Business Address", "1007 N Orange St., 4th Floor, 1264, Wilmington, DE 19801, USA"],
+      ["Contact", "Email: support@festivemoney.com"]
     ]
   },
 
   contact: {
-  title: "Contact Us",
-  intro: "Have a question about FestiveMoney? We welcome your inquiries.",
-  sections: [
-    [
-      "Business Address",
-      "1007 N Orange St., 4th Floor, 1264, Wilmington, DE 19801, USA"
-    ],
-    [
-      "General Support",
-      "Email: support@festivemoney.com\nWebsite: https://festivemoney.com"
-    ],
-    [
-      "Privacy Requests",
-      "For access, correction, or deletion requests concerning personal information, email support@festivemoney.com with Privacy Request in the subject line."
-    ],
-    [
-      "Existing Loans and Insurance",
-      "FestiveMoney does not administer independent loan or insurance accounts. Contact your lender or insurer directly for payments, account information, claims, or policy questions."
+    title: "Contact Us",
+    intro: "Have a question about FestiveMoney? We welcome your inquiries.",
+    sections: [
+      ["Business Address", "1007 N Orange St., 4th Floor, 1264, Wilmington, DE 19801, USA"],
+      ["General Support", "Email: support@festivemoney.com\nWebsite: https://festivemoney.com"],
+      ["Privacy Requests", "For access, correction, or deletion requests concerning personal information, email support@festivemoney.com with Privacy Request in the subject line."],
+      ["Existing Loans and Insurance", "FestiveMoney does not administer independent loan or insurance accounts. Contact your lender or insurer directly for payments, account information, claims, or policy questions."]
     ]
-  ],
+  },
   privacy: {
     title: "Privacy Policy",
     intro: "This Privacy Policy explains how FestiveMoney collects, uses, stores, and discloses information when you visit our website or submit a questionnaire.",
