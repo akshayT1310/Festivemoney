@@ -302,15 +302,26 @@ const LEGAL = {
   },
 
   contact: {
-    title: "Contact Us",
-    intro: "Have a question about FestiveMoney? We welcome your inquiries.",
-    sections: [
-      ["General Support", "Email: support@festivemoney.com\nWebsite: https://festivemoney.com"],
-      ["Privacy Requests", "For access, correction, or deletion requests concerning personal information, email support@festivemoney.com with Privacy Request in the subject line."],
-      ["Existing Loans and Insurance", "FestiveMoney does not administer independent loan or insurance accounts. Contact your lender or insurer directly for payments, account information, claims, or policy questions."]
+  title: "Contact Us",
+  intro: "Have a question about FestiveMoney? We welcome your inquiries.",
+  sections: [
+    [
+      "Business Address",
+      "1007 N Orange St., 4th Floor, 1264, Wilmington, DE 19801, USA"
+    ],
+    [
+      "General Support",
+      "Email: support@festivemoney.com\nWebsite: https://festivemoney.com"
+    ],
+    [
+      "Privacy Requests",
+      "For access, correction, or deletion requests concerning personal information, email support@festivemoney.com with Privacy Request in the subject line."
+    ],
+    [
+      "Existing Loans and Insurance",
+      "FestiveMoney does not administer independent loan or insurance accounts. Contact your lender or insurer directly for payments, account information, claims, or policy questions."
     ]
-  },
-
+  ],
   privacy: {
     title: "Privacy Policy",
     intro: "This Privacy Policy explains how FestiveMoney collects, uses, stores, and discloses information when you visit our website or submit a questionnaire.",
